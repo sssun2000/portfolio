@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiya — Design Lead & Strategic Designer</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Color system */
+            --color-primary: #0a9b8f;
+            --color-primary-dark: #078574;
+            --color-primary-light: #f0fffe;
+            
+            --color-text-primary: #1a1a1a;
+            --color-text-secondary: #666666;
+            --color-text-tertiary: #999999;
+            
+            --color-bg: #fafaf8;
+            --color-bg-white: #ffffff;
+            
+            --color-border: #e8e8e8;
+            --color-border-light: #f0f0f0;
+            
+            /* Typography scale */
+            --text-xs: 0.75rem;
+            --text-sm: 0.875rem;
+            --text-base: 1rem;
+            --text-lg: 1.125rem;
+            --text-xl: 1.25rem;
+            --text-2xl: 1.5rem;
+            --text-3xl: 2rem;
+            --text-4xl: 2.5rem;
+            
+            /* Spacing (8px grid) */
+            --space-1: 0.5rem;
+            --space-2: 1rem;
+            --space-3: 1.5rem;
+            --space-4: 2rem;
+            --space-5: 2.5rem;
+            --space-6: 3rem;
+            --space-8: 4rem;
+            
+            /* Line heights */
+            --lh-tight: 1.2;
+            --lh-normal: 1.6;
+            --lh-relaxed: 1.8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            line-height: var(--lh-normal);
+            color: var(--color-text-primary);
+            background: var(--color-bg);
+            font-size: var(--text-base);
+            font-weight: 400;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            line-height: var(--lh-tight);
+            font-weight: 400;
+            letter-spacing: -0.5px;
+            margin-bottom: var(--space-3);
+            color: var(--color-text-primary);
+        }
+
+        h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(1.75rem, 4vw, 2.25rem);
+            line-height: var(--lh-tight);
+            font-weight: 400;
+            letter-spacing: -0.3px;
+            margin-bottom: var(--space-4);
+            margin-top: var(--space-6);
+            color: var(--color-text-primary);
+        }
+
+        h2:first-child {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: var(--text-xl);
+            line-height: var(--lh-tight);
+            font-weight: 400;
+            margin-bottom: var(--space-2);
+            color: var(--color-text-primary);
+        }
+
+        p {
+            margin-bottom: var(--space-3);
+            color: var(--color-text-primary);
+            line-height: var(--lh-normal);
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        strong {
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            border-bottom: 1px solid var(--color-primary);
+            transition: all 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--color-primary-dark);
+            border-bottom-color: var(--color-primary-dark);
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: var(--space-4);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--space-3);
+            }
+        }
+
+        /* Hero / Intro */
+        .hero {
+            background: var(--color-bg-white);
+            margin-bottom: var(--space-6);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .hero .container {
+            padding: var(--space-8) var(--space-4) var(--space-6);
+        }
+
+        @media (max-width: 768px) {
+            .hero .container {
+                padding: var(--space-6) var(--space-3) var(--space-4);
+            }
+        }
+
+        .hero h1 {
+            margin-bottom: var(--space-2);
+        }
+
+        .hero > .container > p {
+            font-size: var(--text-lg);
+            color: var(--color-text-secondary);
+            max-width: 650px;
+            margin-bottom: var(--space-4);
+            line-height: var(--lh-relaxed);
+        }
+
+        .hero .tagline {
+            display: inline-block;
+            font-size: var(--text-sm);
+            color: var(--color-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            margin-bottom: var(--space-3);
+            border: none;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: var(--space-8);
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+
+        /* What I Do */
+        .what-i-do {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: var(--space-4);
+            margin: var(--space-6) 0;
+        }
+
+        .capability {
+            background: var(--color-bg-white);
+            padding: var(--space-4);
+            border: 1px solid var(--color-border);
+            border-top: 3px solid var(--color-primary);
+            transition: all 0.3s ease;
+        }
+
+        .capability:hover {
+            border-color: var(--color-primary-light);
+            box-shadow: 0 4px 12px rgba(10, 155, 143, 0.08);
+        }
+
+        .capability h3 {
+            margin-top: 0;
+            margin-bottom: var(--space-2);
+            font-size: var(--text-lg);
+        }
+
+        .capability p {
+            margin-bottom: 0;
+            color: var(--color-text-secondary);
+            font-size: var(--text-sm);
+            line-height: var(--lh-relaxed);
+        }
+
+        /* Case Studies / Work */
+        .case-study-card {
+            background: var(--color-bg-white);
+            border: 1px solid var(--color-border);
+            padding: var(--space-4);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+            color: inherit;
+            border-bottom: none;
+        }
+
+        .case-study-card:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 4px 16px rgba(10, 155, 143, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .case-study-card h3 {
+            margin-top: 0;
+            margin-bottom: var(--space-1);
+            color: var(--color-text-primary);
+            font-size: var(--text-xl);
+        }
+
+        .case-study-meta {
+            display: flex;
+            gap: var(--space-3);
+            font-size: var(--text-xs);
+            color: var(--color-text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: var(--space-2);
+            font-weight: 500;
+        }
+
+        .case-study-card p {
+            margin-bottom: 0;
+            color: var(--color-text-secondary);
+            font-size: var(--text-sm);
+            line-height: var(--lh-relaxed);
+        }
+
+        .case-study-card:hover p {
+            color: var(--color-primary);
+        }
+
+        .case-studies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-4);
+            margin: var(--space-6) 0;
+        }
+
+        /* About Brief */
+        .about-brief {
+            background: var(--color-primary-light);
+            border-left: 3px solid var(--color-primary);
+            padding: var(--space-4);
+            margin: var(--space-6) 0;
+        }
+
+        .about-brief h3 {
+            margin-top: 0;
+            color: var(--color-primary-dark);
+            font-size: var(--text-lg);
+        }
+
+        .about-brief p {
+            margin-bottom: var(--space-2);
+            color: var(--color-text-secondary);
+            font-size: var(--text-sm);
+        }
+
+        .about-brief p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-brief strong {
+            color: var(--color-primary-dark);
+        }
+
+        /* Expertise List */
+        .expertise-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: var(--space-3);
+            margin: var(--space-4) 0;
+        }
+
+        .expertise-item {
+            font-size: var(--text-sm);
+            color: var(--color-text-secondary);
+            padding-bottom: var(--space-2);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .expertise-item strong {
+            color: var(--color-text-primary);
+            display: block;
+            margin-bottom: var(--space-1);
+            font-weight: 600;
+        }
+
+        /* CTA */
+        .cta-block {
+            background: var(--color-bg-white);
+            border: 1px solid var(--color-border);
+            padding: var(--space-5);
+            text-align: center;
+            margin: var(--space-8) 0;
+        }
+
+        .cta-block p {
+            margin-bottom: var(--space-3);
+            color: var(--color-text-secondary);
+        }
+
+        .cta-link {
+            display: inline-block;
+            padding: var(--space-2) var(--space-4);
+            background: var(--color-primary);
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 2px;
+            font-weight: 500;
+            font-size: var(--text-sm);
+            transition: all 0.2s ease;
+        }
+
+        .cta-link:hover {
+            background: var(--color-primary-dark);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(10, 155, 143, 0.2);
+        }
+
+        .cta-link:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer */
+        footer {
+            padding: var(--space-6) var(--space-4);
+            text-align: center;
+            border-top: 1px solid var(--color-border);
+            margin-top: var(--space-8);
+            background: var(--color-bg-white);
+        }
+
+        footer p {
+            margin-bottom: var(--space-2);
+            color: var(--color-text-secondary);
+            font-size: var(--text-sm);
+        }
+
+        footer p:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-link {
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h2 {
+                margin-top: var(--space-4);
+                margin-bottom: var(--space-3);
+            }
+
+            .what-i-do {
+                grid-template-columns: 1fr;
+                gap: var(--space-3);
+            }
+
+            .case-studies-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-3);
+            }
+
+            .expertise-list {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--space-2);
+            }
+
+            .section {
+                margin-bottom: var(--space-6);
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero / Intro -->
+    <div class="hero">
+        <div class="container">
+            <span class="tagline">Design Lead</span>
+            <h1>Shiya</h1>
+            <p>I design complex systems and lead teams to solve organizational problems. My work spans service design, strategic leadership, and high-stakes government programmes where design is the bridge between chaos and clarity.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- What I Do -->
+        <section class="section">
+            <h2>What I Do</h2>
+            <div class="what-i-do">
+                <div class="capability">
+                    <h3>Service Design & Systems Thinking</h3>
+                    <p>Design end-to-end citizen journeys and organizational systems. Make the invisible visible through Service Blueprints and structured frameworks.</p>
+                </div>
+                <div class="capability">
+                    <h3>Strategic Design Leadership</h3>
+                    <p>Bridge organizational silos. Turn fragmented knowledge into unified methodologies. Lead teams through ambiguity toward defendable design decisions.</p>
+                </div>
+                <div class="capability">
+                    <h3>Design Practice Leadership</h3>
+                    <p>Build and scale design teams. Establish governance, recruit talent, create sustainable practices that grow with organizational needs.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="section">
+            <h2>About</h2>
+            <p>I'm a Design Lead at a consulting firm where I manage a team of designers and own the strategy for growing our design capability. My background is in government design (GDS-aligned work) and service design, where I learned that the hardest problems aren't about making things look right—they're about making systems work together.</p>
+            <p>I work best when design is treated as a problem-solving tool, not an afterthought. I'm comfortable holding ambiguity, asking hard questions, and defending design rationale to leadership and engineers alike.</p>
+
+            <div class="about-brief">
+                <h3>Current Focus</h3>
+                <p>Building talent pipelines. Mentoring designers. Ensuring design has a seat at strategic decision-making tables.</p>
+            </div>
+
+            <h3 style="margin-top: var(--space-6);">Expertise</h3>
+            <div class="expertise-list">
+                <div class="expertise-item">
+                    <strong>Service Design</strong>
+                    <span>End-to-end journeys, blueprints</span>
+                </div>
+                <div class="expertise-item">
+                    <strong>Strategic Design</strong>
+                    <span>Complex ambiguity, frameworks</span>
+                </div>
+                <div class="expertise-item">
+                    <strong>Design Leadership</strong>
+                    <span>Team building, practice strategy</span>
+                </div>
+                <div class="expertise-item">
+                    <strong>Government Design</strong>
+                    <span>GDS, policy, public sector</span>
+                </div>
+                <div class="expertise-item">
+                    <strong>Interaction Design</strong>
+                    <span>Flows, prototypes, accessibility</span>
+                </div>
+                <div class="expertise-item">
+                    <strong>Stakeholder Advocacy</strong>
+                    <span>Leadership, communication, alignment</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Selected Work -->
+        <section class="section">
+            <h2>Selected Work</h2>
+            <div class="case-studies-grid">
+                <a href="pandemic-readiness.html" class="case-study-card">
+                    <div class="case-study-meta">
+                        <span>2024–2025</span>
+                        <span>Government</span>
+                    </div>
+                    <h3>Pandemic Readiness & Contact Tracing</h3>
+                    <p>Designed organizational alignment in a high-stakes health infrastructure programme. Used Service Blueprints to bridge siloed teams and secure GDS Alpha pass.</p>
+                </a>
+                <div class="case-study-card" style="opacity: 0.5; cursor: not-allowed;">
+                    <div class="case-study-meta">
+                        <span>Coming Soon</span>
+                    </div>
+                    <h3>Next Project</h3>
+                    <p>Additional case study coming soon. Expanding portfolio to show breadth of work across sectors and design disciplines.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact / CTA -->
+        <section class="section">
+            <div class="cta-block">
+                <p>Interested in working together or want to discuss design leadership?</p>
+                <a href="mailto:hello@example.com" class="cta-link">Get in Touch</a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Shiya · Design Lead & Strategic Designer</p>
+        <p><a href="mailto:hello@example.com" class="contact-link">Email</a> · <a href="#" class="contact-link">LinkedIn</a> · <a href="#" class="contact-link">Twitter</a></p>
+    </footer>
+</body>
+</html>
