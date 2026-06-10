@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study Access</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #fafaf8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .password-gate {
+            background: white;
+            padding: 3rem;
+            max-width: 400px;
+            width: 100%;
+            border: 1px solid #e8e8e8;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e8e8e8;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            border-radius: 2px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #0a9b8f;
+            box-shadow: 0 0 0 2px rgba(10, 155, 143, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            background: #0a9b8f;
+            color: white;
+            border: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: background 0.2s ease;
+        }
+
+        button:hover {
+            background: #078574;
+        }
+
+        .error {
+            color: #d32f2f;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .back-link {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e8e8e8;
+        }
+
+        .back-link a {
+            color: #0a9b8f;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="password-gate">
+        <h1>Case Study Access</h1>
+        <p>This case study is password-protected. Enter the password to view.</p>
+        
+        <div class="error" id="error">Invalid password. Please try again.</div>
+        
+        <form onsubmit="checkPassword(event)">
+            <div class="form-group">
+                <input 
+                    type="password" 
+                    id="passwordInput" 
+                    placeholder="Enter password" 
+                    required 
+                    autofocus
+                >
+            </div>
+            <button type="submit">Access Case Study</button>
+        </form>
+
+        <div class="back-link">
+            <a href="index.html">← Back to Portfolio</a>
+        </div>
+    </div>
+
+    <script>
+        async function checkPassword(event) {
+            event.preventDefault();
+            
+            const password = document.getElementById('passwordInput').value;
+            const errorDiv = document.getElementById('error');
+            
+            try {
+                const response = await fetch(`/api/auth?pwd=${encodeURIComponent(password)}`);
+                const data = await response.json();
+                
+                if (data.authenticated) {
+                    // Password correct - redirect to actual case study
+                    window.location.href = 'pandemic-readiness.html';
+                } else {
+                    // Password incorrect
+                    errorDiv.style.display = 'block';
+                    document.getElementById('passwordInput').value = '';
+                    document.getElementById('passwordInput').focus();
+                }
+            } catch (error) {
+                errorDiv.textContent = 'Error checking password. Please try again.';
+                errorDiv.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
